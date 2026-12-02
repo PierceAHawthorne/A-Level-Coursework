@@ -24,7 +24,7 @@ font = pygame.font.Font(None, 40)
 # Button settings
 button_width = 250
 button_height = 60
-button_x = (WIDTH - button_width) // 2
+button_x = (WIDTH - button_width) // 2  
 
 buttons = {
     "Play": pygame.Rect(button_x, 150, button_width, button_height),
