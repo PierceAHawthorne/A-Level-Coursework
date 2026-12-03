@@ -17,6 +17,7 @@ BLACK = (0, 0, 0)
 GREY = (100, 100, 100)
 BLUE = (50, 100, 200)
 DARK_BLUE = (30, 60, 130)
+PINK = (255, 100, 150)
 
 # Font
 font = pygame.font.Font(None, 40)
@@ -59,7 +60,7 @@ running = True
 
 while running:
 
-    screen.fill(BLACK)
+    screen.fill(PINK)
 
     # Display title
     title = font.render("Traffic Dodger", True, WHITE)
