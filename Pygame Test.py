@@ -38,10 +38,11 @@ button_x = (WIDTH - button_width) // 2
 # Main menu buttons
 menu_buttons = {
     "Play": pygame.Rect(button_x, 135, button_width, button_height),
-    "Difficulty": pygame.Rect(button_x, 205, button_width, button_height),
-    "Garage": pygame.Rect(button_x, 275, button_width, button_height),
-    "Instructions": pygame.Rect(button_x, 345, button_width, button_height),
-    "Exit": pygame.Rect(button_x, 415, button_width, button_height)
+    "Leaderboard": pygame.Rect(button_x, 205, button_width, button_height),
+    "Difficulty": pygame.Rect(button_x, 275, button_width, button_height),
+    "Garage": pygame.Rect(button_x, 345, button_width, button_height),
+    "Instructions": pygame.Rect(button_x, 415, button_width, button_height),
+    "Exit": pygame.Rect(button_x, 485, button_width, button_height)
 }
 
 # Difficulty buttons
@@ -102,6 +103,18 @@ while running:
 
         for name, rect in menu_buttons.items():
             draw_button(name, rect)
+
+    #---------------- LEADERBOARD SCREEN ----------------
+    if current_screen == "leaderboard":
+
+        draw_text("LEADERBOARD", title_font, WHITE, 150)
+
+        draw_text(
+            "Leaderboard coming soon!",
+            small_font, WHITE, 280
+        )
+
+        draw_button("Back to Menu", back_button)
 
     # ---------------- PLAY SCREEN ----------------
 
@@ -207,6 +220,9 @@ while running:
                             if name == "Play":
                                 current_screen = "play"
 
+                            elif name == "Leaderboard":
+                                current_screen = "leaderboard"
+
                             elif name == "Difficulty":
                                 current_screen = "difficulty"
 
@@ -232,7 +248,7 @@ while running:
 
                 # Other screens
                 elif current_screen in [
-                    "play", "garage", "instructions"
+                    "play", "garage", "instructions", "leaderboard"
                 ]:
 
                     if back_button.collidepoint(mouse_pos):
